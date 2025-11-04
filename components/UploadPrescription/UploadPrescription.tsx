@@ -170,32 +170,40 @@ export default function UploadPrescription({navigation}) {
     setFile(null); // Reset image to show upload icon again
   };
 
-  const data = [
-    {key: 'General Practice', value: 'General Practice'},
-    {key: 'Internal Medicine', value: 'Internal Medicine'},
-    {key: 'Cardiology', value: 'Cardiology'},
-    {key: 'Obstetrics', value: 'Obstetrics'},
-    {key: 'Gynecology', value: 'Gynecology'},
-    {key: 'Diabetes', value: 'Diabetes'},
-    {key: 'Endocrinology', value: 'Endocrinology'},
-    {key: 'Oncology', value: 'Oncology'},
-    {key: 'Otolaryngology', value: 'Otolaryngology'},
-    {key: 'Hematology', value: 'Hematology'},
-    {key: 'Critical Care', value: 'Critical Care'},
-    {key: 'Emergency Medicine', value: 'Emergency Medicine'},
-    {key: 'Orthopedics', value: 'Orthopedics'},
-    {key: 'Surgery', value: 'Surgery'},
-    {key: 'Urology', value: 'Urology'},
-    {key: 'Anesthesiology', value: 'Anesthesiology'},
-    {key: 'Pediatrics', value: 'Pediatrics'},
-    {key: 'Dermatology', value: 'Dermatology'},
-    {key: 'Gastroenterology', value: 'Gastroenterology'},
-    {key: 'Neurology', value: 'Neurology'},
-    {key: 'Multispciality', value: 'Multispciality'},
-    {key: 'Pulmonology', value: 'Pulmonology'},
-    {key: 'Ophthalmology', value: 'Ophthalmology'},
-    {key: 'Nephrology', value: 'Nephrology'},
-    {key: 'Rheumatology', value: 'Rheumatology'},
+  // const data = [
+  //   {key: 'General Practice', value: 'General Practice'},
+  //   {key: 'Internal Medicine', value: 'Internal Medicine'},
+  //   {key: 'Cardiology', value: 'Cardiology'},
+  //   {key: 'Obstetrics', value: 'Obstetrics'},
+  //   {key: 'Gynecology', value: 'Gynecology'},
+  //   {key: 'Diabetes', value: 'Diabetes'},
+  //   {key: 'Endocrinology', value: 'Endocrinology'},
+  //   {key: 'Oncology', value: 'Oncology'},
+  //   {key: 'Otolaryngology', value: 'Otolaryngology'},
+  //   {key: 'Hematology', value: 'Hematology'},
+  //   {key: 'Critical Care', value: 'Critical Care'},
+  //   {key: 'Emergency Medicine', value: 'Emergency Medicine'},
+  //   {key: 'Orthopedics', value: 'Orthopedics'},
+  //   {key: 'Surgery', value: 'Surgery'},
+  //   {key: 'Urology', value: 'Urology'},
+  //   {key: 'Anesthesiology', value: 'Anesthesiology'},
+  //   {key: 'Pediatrics', value: 'Pediatrics'},
+  //   {key: 'Dermatology', value: 'Dermatology'},
+  //   {key: 'Gastroenterology', value: 'Gastroenterology'},
+  //   {key: 'Neurology', value: 'Neurology'},
+  //   {key: 'Multispciality', value: 'Multispciality'},
+  //   {key: 'Pulmonology', value: 'Pulmonology'},
+  //   {key: 'Ophthalmology', value: 'Ophthalmology'},
+  //   {key: 'Nephrology', value: 'Nephrology'},
+  //   {key: 'Rheumatology', value: 'Rheumatology'},
+  // ];
+
+   const data = [
+    {key: 'Distributor', value: 'Distributor'},
+    {key: 'Stockist', value: 'Stockist'},
+    {key: 'Retailer', value: 'Retailer'},
+    {key: 'Mall', value: 'Mall'},
+    {key: 'Department Store', value: 'Department Store'},
   ];
 
   useEffect(() => {
@@ -240,8 +248,8 @@ export default function UploadPrescription({navigation}) {
 
   const handleDoctorNameChange = text => {
     // If the user deletes "Dr", reset it back
-    if (!text.startsWith('Dr ')) {
-      setDoctorname('Dr ' + text.replace('Dr ', '')); // Ensure "Dr " is always in the front
+    if (!text.startsWith('Mr ')) {
+      setDoctorname('Mr ' + text.replace('Mr ', '')); // Ensure "Dr " is always in the front
     } else {
       setDoctorname(text); // Allow normal text input after "Dr "
     }
@@ -574,7 +582,7 @@ export default function UploadPrescription({navigation}) {
                     : 'lightgray'}]}
                   keyboardType="default"
                   autoCorrect={false}
-                  placeholder="Doctor Name"
+                  placeholder="Name"
                   // placeholder="Customer Name"
                   placeholderTextColor="rgba(76, 0, 196, 1)"
                   value={doctorName}
@@ -600,7 +608,7 @@ export default function UploadPrescription({navigation}) {
                     ]}
                     dropdownStyles={styles.dropdown}
                     dropdownTextStyles={styles.dropdownText}
-                    defaultOption={{ key: '-', value: 'Select Speciality' }}
+                    defaultOption={{ key: '-', value: 'Select Customer Type' }}
                     inputStyles={
                       selectedSpecility
                         ? styles.selectedText
@@ -654,7 +662,7 @@ export default function UploadPrescription({navigation}) {
                   style={styles.inputBox1}
                   keyboardType="number-pad"
                   autoCorrect={false}
-                  placeholder="No. Rxns"
+                  placeholder="No. of Purchase(s)"
                   placeholderTextColor="rgba(76, 0, 196, 1)"
                   value={noRXNS}
                   onChangeText={handleChangeNoRxns}

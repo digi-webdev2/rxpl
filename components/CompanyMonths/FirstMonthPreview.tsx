@@ -35,7 +35,7 @@ const Tab = createMaterialTopTabNavigator();
 const previousSixesMap = {};
 
 export default function FirstMonthPreview({route, navigation}) {
-  const {item, index, month, year, monthData} = route.params;
+  const {item, index, month, year, monthData,brandSelect} = route.params;
   const [players, setPlayers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [userData, setUserData] = useState({});
@@ -533,7 +533,7 @@ export default function FirstMonthPreview({route, navigation}) {
               <Tab.Screen
                 name="TeamAMonthWise"
                 component={TeamAMonthWise}
-                initialParams={{items: item, year: year, month: monthData}}
+                initialParams={{items: item, year: year, month: monthData,brandSelect: brandSelect}}
                 options={{
                   tabBarLabel: `${item.TeamB}`,
                   tabBarLabelStyle: {
@@ -546,7 +546,7 @@ export default function FirstMonthPreview({route, navigation}) {
               <Tab.Screen
                 name="TeamBMonthWise"
                 component={TeamBMonthWise}
-                initialParams={{items: item, year: year, month: monthData}}
+                initialParams={{items: item, year: year, month: monthData,brandSelect: brandSelect}}
                 options={{
                   tabBarLabel: `${item.TeamA}`,
                   tabBarLabelStyle: {

@@ -24,7 +24,7 @@ import LinearGradient from 'react-native-linear-gradient';
 import DeviceInfo from 'react-native-device-info';
 
 export default function TeamAMonthWise({route}) {
-  const {items, year, month} = route.params;
+  const {items, year, month,brandSelect} = route.params;
   const [playersData, setPlayersData] = useState([]);
   const todayDate = dayjs().format('DD-MM-YYYY');
   const [mrName, setMrName] = useState(null); // State for mrName
@@ -79,10 +79,28 @@ export default function TeamAMonthWise({route}) {
         }
 
         if (month === 'Q1' || 'Q2' || 'Q3' || 'Q4') {
+          const details1 = await AsyncStorage.getItem('Brand1Data');
+        const details2 = await AsyncStorage.getItem('Brand2Data');
+
+
+        if (details1 === 'Nucoxia') {
           const response = await axios.get(
-            `https://dev.admin.rxpl.digilateral.com/api/getUserDetailsCompanyWiseQTRNpl/${CompanyName}/${month}/${items.TeamB}`,
+            `https://dev.admin.rxpl.digilateral.com/api/getUserDetailsCompanyWiseNpl/${CompanyName}/${month}/2025/${items.TeamB}/${brandSelect}`,
           );
           setPlayersData(response?.data?.data);
+        }
+        else if(details2 === "ONG"){
+           const response = await axios.get(
+            `https://dev.admin.rxpl.digilateral.com/api/getUserDetailsCompanyWiseNpl/${CompanyName}/${month}/2025/${items.TeamB}/${brandSelect}`,
+          );
+          setPlayersData(response?.data?.data);
+        }
+         else{
+             const response = await axios.get(
+            `https://dev.admin.rxpl.digilateral.com/api/getUserDetailsCompanyWiseNpl/${CompanyName}/${month}/2025/${items.TeamB}/${brandSelect}`,
+          );
+          setPlayersData(response?.data?.data);
+        }
         }
       } catch (error) {
         console.log('Error fetching data:', error);

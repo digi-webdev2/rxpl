@@ -32,7 +32,6 @@ import * as RNFS from 'react-native-fs';
 // import UpcomingMatch from '../UpcomingScreens/UpcomingMatch';
 // import PreviousMatch from '../PreviousScreens/PreviousMatch';
 import {FloatingAction} from 'react-native-floating-action';
-import Icon from 'react-native-vector-icons/MaterialIcons';
 import FastImage from 'react-native-fast-image';
 import {
   GestureHandlerRootView,
@@ -44,6 +43,7 @@ import UpcomingMatch from '../UpcomingScreens/UpcomingMatch';
 import PreviousMatch from '../PreviousScreens/PreviousMatch';
 import DeviceInfo from 'react-native-device-info';
 import ThirdMonthMatches from '../CompanyMonths/ThirdMonth/ThirdMonthMatches';
+import { firebase } from '@react-native-firebase/messaging';
 
 const {height: SCREEN_HEIGHT} = Dimensions.get('window');
 
@@ -60,6 +60,7 @@ export default function ProfilePage({navigation}) {
   const translateX = useRef(new Animated.Value(0)).current;
 
   const [tabIndex1, setTabIndex1] = useState(0); // Track active tab index
+  const [modalVisibleLogout, setModalVisibleLogout] = useState(false);
 
   const getIndicatorStyle = () => ({
     position: 'absolute',
@@ -238,6 +239,17 @@ export default function ProfilePage({navigation}) {
     setModalVisibleErr(false);
   };
 
+  const closeModalNew = () => {
+    setModalVisible1(false);
+    // navigation.dispatch(
+    //   CommonActions.reset({
+    //     index: 0,
+    //     routes: [{ name: 'SplashPage' }], // Only the SplashPage route remains in the stack
+    //   }),
+    // );
+    navigation.navigate('SplashPage');
+  };
+
   useEffect(() => {
     if (
       popUpValues.filter(
@@ -394,7 +406,6 @@ export default function ProfilePage({navigation}) {
           `https://somprazquiz.digilateral.com/downloadObjectrx/${userData.profileImage}`,
         );
         const imageUrl = getImage?.data?.downloadUrl?.url;
-        console.log('ImageUrl', imageUrl);
 
         if (imageUrl) {
           setImageUrl(imageUrl); // Mark image as fetched
@@ -1727,6 +1738,7 @@ export default function ProfilePage({navigation}) {
                     )}
                   </TouchableOpacity>
 
+
                   {/* Modal to View Profile Photo Starts */}
                   <Modal
                     visible={modalVisible}
@@ -2196,7 +2208,7 @@ export default function ProfilePage({navigation}) {
                 style={{
                   flexDirection: 'row',
                   alignItems: 'center',
-                  justifyContent: 'center',
+                  justifyContent:userData?.BUSINESSUNIT ? "flex-end" : 'center',
                   padding: Platform.OS === 'ios' ? 10 : 0,
                 }}>
                 <Text
@@ -2235,20 +2247,25 @@ export default function ProfilePage({navigation}) {
                     flexDirection: 'column', // Arrange items in a column
                     alignItems: 'center', // Center them horizontally
                   }}>
-                  {userData?.BUSINESSUNIT !== 'NPL' && popUpValues.some(
-                    item =>
-                      item?.popupText === 'Upcoming' &&
-                      item?.popupStatus === 'true',
-                  ) && (
-                    <View style={{marginBottom: -52}}>
-                      <FloatingAction
-                        actions={actions.map((action, index) => ({
-                          ...action,
-                          render: () => (
-                            <View
-                              key={index}
-                              style={{position: 'relative', top: 10, left: 2}}>
-                              {/* <Text
+                  {userData?.BUSINESSUNIT !== 'NPL' &&
+                    popUpValues.some(
+                      item =>
+                        item?.popupText === 'Upcoming' &&
+                        item?.popupStatus === 'true',
+                    ) && (
+                      <View style={{marginBottom: -52}}>
+                        <FloatingAction
+                          actions={actions.map((action, index) => ({
+                            ...action,
+                            render: () => (
+                              <View
+                                key={index}
+                                style={{
+                                  position: 'relative',
+                                  top: 10,
+                                  left: 2,
+                                }}>
+                                {/* <Text
                         style={{
                           position: 'relative',
                           right:
@@ -2271,63 +2288,63 @@ export default function ProfilePage({navigation}) {
                         }}>
                         {action?.name}
                       </Text> */}
-                              <View
-                                style={{
-                                  // position: 'absolute',
-                                  // right:
-                                  //   action?.name === 'Upcoming'
-                                  //     ? -2
-                                  //     : action?.name === 'MOM'
-                                  //     ? 30
-                                  //     : action?.name === 'PreviousMatch'
-                                  //     ? -1
-                                  //     : 0,
-                                  backgroundColor: 'purple',
-                                  width: 20,
-                                  height: 20,
-                                  borderRadius: 20,
-                                  //-40
-                                  // bottom:
-                                  //   action?.name === 'Upcoming'
-                                  //     ? -130
-                                  //     : action?.name === 'MOM'
-                                  //     ? -75
-                                  //     : action?.name === 'PreviousMatch'
-                                  //     ? -23
-                                  //     : 0,
-                                }}></View>
-                            </View>
-                          ),
-                        }))}
-                        // onPressMain={openModal}
-                        color="transparent"
-                        onPressItem={name => {
-                          if (name === 'Upcoming') {
-                            setModalVisible1(true);
+                                <View
+                                  style={{
+                                    // position: 'absolute',
+                                    // right:
+                                    //   action?.name === 'Upcoming'
+                                    //     ? -2
+                                    //     : action?.name === 'MOM'
+                                    //     ? 30
+                                    //     : action?.name === 'PreviousMatch'
+                                    //     ? -1
+                                    //     : 0,
+                                    backgroundColor: 'purple',
+                                    width: 20,
+                                    height: 20,
+                                    borderRadius: 20,
+                                    //-40
+                                    // bottom:
+                                    //   action?.name === 'Upcoming'
+                                    //     ? -130
+                                    //     : action?.name === 'MOM'
+                                    //     ? -75
+                                    //     : action?.name === 'PreviousMatch'
+                                    //     ? -23
+                                    //     : 0,
+                                  }}></View>
+                              </View>
+                            ),
+                          }))}
+                          // onPressMain={openModal}
+                          color="transparent"
+                          onPressItem={name => {
+                            if (name === 'Upcoming') {
+                              setModalVisible1(true);
+                            }
+                            if (name === 'MOM') {
+                              setModalVisible2(true);
+                            }
+                            if (name === 'PreviousMatch') {
+                              setModalVisible3(true);
+                            }
+                          }}
+                          floatingIcon={
+                            <FastImage
+                              source={require('../../assets/popup.gif')}
+                              style={{width: 32, height: 32}}
+                            />
                           }
-                          if (name === 'MOM') {
-                            setModalVisible2(true);
-                          }
-                          if (name === 'PreviousMatch') {
-                            setModalVisible3(true);
-                          }
-                        }}
-                        floatingIcon={
-                          <FastImage
-                            source={require('../../assets/popup.gif')}
-                            style={{width: 32, height: 32}}
-                          />
-                        }
-                        shadow={{
-                          shadowOpacity: 0.9,
-                          shadowOffset: {width: 8, height: 10},
-                          shadowColor: '#000',
-                          shadowRadius: 15,
-                        }}
-                        buttonSize={32}
-                      />
-                    </View>
-                  )}
+                          shadow={{
+                            shadowOpacity: 0.9,
+                            shadowOffset: {width: 8, height: 10},
+                            shadowColor: '#000',
+                            shadowRadius: 15,
+                          }}
+                          buttonSize={32}
+                        />
+                      </View>
+                    )}
                   {/* {popUpValues.some(
             item => item?.popupText === 'Upcoming' && item?.popupStatus === "true",
           ) && (
@@ -2606,8 +2623,8 @@ export default function ProfilePage({navigation}) {
                   }}>
                   {allCompanyMonth.map((month, index) => (
                     <Tab.Screen
-                    lazy={true}
-  detachInactiveScreens={true}
+                      lazy={true}
+                      detachInactiveScreens={true}
                       key={`MonthMatch_${index}`}
                       name={`MonthMatch_${index}`}
                       children={({navigation}) => {
@@ -3066,6 +3083,7 @@ export default function ProfilePage({navigation}) {
             </View>
           </View>
         </Modal>
+
       </ImageBackground>
     </View>
   );
@@ -3332,5 +3350,46 @@ const styles = StyleSheet.create({
     width: 10,
     height: 10,
     backgroundColor: 'purple',
+  },
+  modalOverlay1: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: 'rgba(0, 0, 0, 0.7)',
+    padding: 20,
+    borderRadius: 10,
+  },
+  modalContent1: {
+    padding: Platform.OS === 'ios' ? 8 : 20,
+    borderRadius: 10,
+    alignItems: 'center',
+    width: Platform.OS === 'ios' ? 330 : 310,
+    height: Platform.OS === 'ios' ? 110 : 110,
+  },
+  modalText1: {
+    fontSize: 15,
+    marginBottom: 20,
+    textAlign: 'center',
+    color: 'white',
+  },
+  buttonContainer1: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    width: '30%',
+  },
+  modalButton1: {
+    paddingVertical: 10,
+    paddingHorizontal: 20,
+    borderRadius: 10,
+    marginHorizontal: 10,
+    backgroundColor: 'rgba(240, 11, 81, 0.4)',
+    borderWidth: 1,
+    borderColor: 'pink',
+  },
+  btnText1: {
+    color: 'white',
+    fontSize: Platform.OS === 'ios' ? 12 : 12,
+    textAlign: 'center',
+    fontWeight: Platform.OS === 'ios' ? '600' : 'bold', // Different font weight
   },
 });

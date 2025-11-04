@@ -76,6 +76,8 @@ import ThirdMonthMatches from './components/CompanyMonths/ThirdMonth/ThirdMonthM
 import TeamAMonthWise from './components/CompanyMonths/TeamAMonthWise';
 import TeamBMonthWise from './components/CompanyMonths/TeamBMonthWise';
 import FirstMonthPreview from './components/CompanyMonths/FirstMonthPreview';
+import ZonalTopper from './components/ZonalTopper';
+import RegionTopper from './components/RegionTopper';
 
 const Stack = createNativeStackNavigator();
 
@@ -91,7 +93,7 @@ function App(): React.JSX.Element {
   // },[]);
 
   const checkForExpiry = async () => {
-     const expiryDate = new Date('2025-06-30T23:59:59'); // Set your expiry date
+     const expiryDate = new Date('2025-12-30T23:59:59'); // Set your expiry date
     const today = new Date();
      const details = await AsyncStorage.getItem('user-details');
       const userDetails = details ? JSON.parse(details) : null;
@@ -1069,6 +1071,16 @@ function App(): React.JSX.Element {
           <Stack.Screen
             name="MonthWisePreview"
             component={FirstMonthPreview}
+            options={{headerShown: false}}
+          />
+           <Stack.Screen
+            name="ZonalTopper"
+            component={ZonalTopper}
+            options={{headerShown: false}}
+          />
+           <Stack.Screen
+            name="RegionTopper"
+            component={RegionTopper}
             options={{headerShown: false}}
           />
         </Stack.Navigator>

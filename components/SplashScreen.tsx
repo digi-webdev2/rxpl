@@ -108,7 +108,7 @@ export default function SplashPage({navigation}) {
         <StatusBar hidden={false} backgroundColor={'black'} />
         <SafeAreaView
           style={{
-            width: 250,
+            width: 250, 
             flex: 1,
             justifyContent: 'flex-end',
             alignItems: 'center',
